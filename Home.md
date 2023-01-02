@@ -1,11 +1,36 @@
 # QR Code Generator on Azure Functions
-This started as a simple Azure function to test deployment processes from GitHub Actions and kind took off from there.  There are still parts that are just called AzureFunction and I may go back and refactor that at some point. Since this started as a test I just jammed all the code in a single project for simplicity sake.  It seems like Microsoft wants functions to be small instead of big "Clean" multi projects affairs. 
+This started as a simple Azure function to test deployment processes from GitHub Actions and kind took off from there.  There are still parts that are just called AzureFunction and I may go back and refactor that at some point. Since this started as a test I just jammed all the code in a single project for simplicity'ssake.  It seems like Microsoft wants functions to be small instead of big "Clean" multi projects affairs. 
 
 The rest of the project just sort of happened like in the book "If you give a Pig a Pancake". _(Once he had a pancake, he wanted syrup and it keeps going from there)_
 
 The generator lives on my development account on Azure.  You can test it below.  Feel free to make some QR codes until my budget for the month runs out.  
-* **WiFi** https://joesazurefunction.azurewebsites.net/api/WifiQR?wifiname=GuestsAndRandos&passcode=DontStealMyWifi
-* **Url** https://joesazurefunction.azurewebsites.net/api/UrlQR?Url=https://josephcummins.com
+### WiFi Generator
+#### GET
+```html
+https://joesazurefunction.azurewebsites.net/api/WifiQR?wifiname=GuestsAndRandos&passcode=DontStealMyWifi
+```
+#### POST
+```javascript
+// post to https://joesazurefunction.azurewebsites.net/api/WifiQR
+// body
+{
+    WifiName: "GuestsAndRandos",
+    Passcode: "DontStealMyWifi"
+}
+```
+### Url Generator
+#### GET
+```html
+https://joesazurefunction.azurewebsites.net/api/UrlQR?Url=https://github.com/zimjoe/QRAzureFunctions/wiki
+```
+#### POST
+```javascript
+// post to https://joesazurefunction.azurewebsites.net/api/UrlQR
+// body
+{
+    Url: "https://github.com/zimjoe/QRAzureFunctions/wiki"
+}
+```
 
 ## QRCoder
 https://github.com/codebude/QRCoder
