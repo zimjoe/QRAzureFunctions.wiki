@@ -4,19 +4,18 @@ This started as a simple Azure function to test deployment processes from GitHub
 The rest of the project just sort of happened like in the book "If you give a Pig a Pancake". _(Once he had a pancake, he wanted syrup and it keeps going from there)_
 
 The generator lives on my development account on Azure.  You can test it below.  Feel free to make some QR codes until my budget for the month runs out.  
-**WiFi**
-https://joesazurefunction.azurewebsites.net/api/WifiQR?wifiname=GuestsAndRandos&passcode=DontStealMyWifi
-**Url**
-https://joesazurefunction.azurewebsites.net/api/UrlQR?Url=https://josephcummins.com
+* **WiFi** https://joesazurefunction.azurewebsites.net/api/WifiQR?wifiname=GuestsAndRandos&passcode=DontStealMyWifi
+* **Url** https://joesazurefunction.azurewebsites.net/api/UrlQR?Url=https://josephcummins.com
 
 ## QRCoder
 https://github.com/codebude/QRCoder
+
 Once I had a function deploying to Azure, I figured a simple implementation of the very good QRCoder library would be useful.  This library makes QR codes really easy to build.
 
 ## Fluent Validation
 Once I had incoming data, I figured that I had better start validating it.  I really like Fluent Validation as a concept and use it pretty extensively. Many of the Azure Function articles just have inline parameter sniffing and checking. 
 
-I found a great article here https://www.tomfaltesek.com/azure-functions-input-validation/ that had figured out a solid way to de-serialize the post body and running it through validation. The extension method approach seemed like a nice middle ground to remove a lot of boiler plate validation without using a full DI approach like I would in a Web API project. I added a simple addition for grabbing the query-string and validating that as well.
+I found a great article here https://www.tomfaltesek.com/azure-functions-input-validation/ that had figured out a solid way to de-serialize the post body and run it through validation. The extension method approach seemed like a nice middle ground to remove a lot of boiler plate validation without using a full DI approach like I would in a Web API project. I added a simple addition for grabbing the query-string and validating that as well.
 
 ## Testing
 I went with xUnit for testing tasks.  Since this service is so simple, the testing really just covers the validation.  I need to add test checking to my build and release job.  I'll update this when I do.
