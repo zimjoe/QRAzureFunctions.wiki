@@ -1,5 +1,5 @@
 # QR Code Generator on Azure Functions
-This started as a simple Azure function to test deployment processes from GitHub Actions and kind took off from there.  There are still parts that are just called AzureFunction and I may go back and refactor that at some point. Since this started as a test I just jammed all the code in a single project for simplicity'ssake.  It seems like Microsoft wants functions to be small instead of big "Clean" multi projects affairs. 
+This project started as a simple Azure function to test deployment processes from GitHub Actions and kind took off from there. There are still places in the namespace that refer to AzureFunction and I may go back and refactor that at some point. Since this started as a test, I just jammed all the code in a single project for simplicity's sake.  That said, it seems like Microsoft wants functions to be small instead of big "Clean" multi projects affairs. 
 
 The rest of the project just sort of happened like in the book "If you give a Pig a Pancake". _(Once he had a pancake, he wanted syrup and it keeps going from there)_
 
