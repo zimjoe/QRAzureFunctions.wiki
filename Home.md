@@ -31,6 +31,23 @@ https://joesazurefunction.azurewebsites.net/api/UrlQR?Url=https://github.com/zim
     Url: "https://github.com/zimjoe/QRAzureFunctions/wiki"
 }
 ```
+### Email Generator
+#### GET
+```html
+http://joesazurefunction.azurewebsites.net/api/MailQr?MailReceiver=joe@zimjoe.com
+http://joesazurefunction.azurewebsites.net/api/MailQr?MailReceiver=joe@zimjoe.com&subject=test%20Values&message=Message%20up%20to%202k%20letters&encoding=0
+```
+#### POST
+```javascript
+// post to https://joesazurefunction.azurewebsites.net/api/MailQR
+// body
+{
+    MailReceiver:"joe@zimjoe.com",
+    Subject:"test Values", // optional
+    Message:"Message up to 2k letters", // optional
+    Encoding:0 // optional will default to 0
+}
+```
 
 ## QRCoder
 https://github.com/codebude/QRCoder
